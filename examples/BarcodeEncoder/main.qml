@@ -2,7 +2,6 @@ import QtQuick 2.0
 import QtQuick.Controls.Basic
 import QtQuick.Layouts 1.3
 //import QtQuick.Dialogs 1.3
-import Qt.labs.platform 1.1
 
 ApplicationWindow {
     id: mainWindow
