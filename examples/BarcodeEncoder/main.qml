@@ -1,7 +1,6 @@
 import QtQuick 2.0
 import QtQuick.Controls.Basic
 import QtQuick.Layouts 1.3
-//import QtQuick.Dialogs 1.3
 
 ApplicationWindow {
     id: mainWindow
@@ -114,15 +113,11 @@ ApplicationWindow {
                 text: "Border"
             }
 
-            CheckBox {
-                id: colorPickerButton
-                text: "Color"
-
-                background: Rectangle {
-                    color: barcodeRectangle.color
-                }
-
-                onCheckStateChanged: colorDialog.visible = true
+            ComboBox {
+                id: colorCombo
+                anchors.verticalCenter: parent.verticalCenter
+                model: ["white", "yellow", "lightgreen", "lightblue", "pink", "lightgray"]
+                onActivated: barcodeRectangle.color = currentText
             }
 
             CheckBox {
@@ -150,14 +145,6 @@ ApplicationWindow {
 
                 source: mainLayout.getImageRequestString()
                 cache: false;
-            }
-        }
-
-        ColorDialog{
-            id: colorDialog
-            title: "Please choose a color"
-            onAccepted: {
-                barcodeRectangle.color = colorDialog.color
             }
         }
 
